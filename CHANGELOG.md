@@ -1,14 +1,15 @@
 # Changelog
 
-## v3.0.1 — 2026-10-27
+## v3.0.1 — 2026-10-27 (rebuilt 2026-12-02)
 
 | Platform | Architectures | Build |
 |---|---|---|
-| Linux (Ubuntu 22.04+ / Debian 12+) | amd64, arm64 | 20261027-121234 |
-| macOS 12+ | Intel, Apple silicon (universal) | 20261027-121545 |
-| Windows 10+ | x64 | 20261027-123045 |
-| Windows 11 | ARM64 | 20261027-123045 |
+| Linux (Ubuntu 22.04+ / Debian 12+) | amd64, arm64 | 20261202-125221 |
+| macOS 12+ | Intel, Apple silicon (universal) | 20261202-125449 |
+| Windows 10+ | x64 | 20261202-125629 |
+| Windows 11 | ARM64 | 20261202-125629 |
 
+- 2026-12-02: all platforms rebuilt with an updated connection core; the version stays 3.0.1 and the installers are unchanged apart from the new package names and checksums.
 - Windows 11 on ARM64 is supported; the one-line installer picks the ARM64 package automatically.
 
 ## v3.0.0 — 2026-10-17
