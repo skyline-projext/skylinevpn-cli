@@ -108,6 +108,12 @@ skyline disconnect       # 断开连接
 
 订阅、账单与支持：**[www.skylinevpn.com](https://www.skylinevpn.com)**（唯一官方网站）。
 
+## X（Twitter）
+
+欢迎关注我们的 X 官方账号，获取最新动态：
+
+- [![X @SLPRO_Network](https://img.shields.io/badge/X-%40SLPRO__Network-000000?logo=x&logoColor=white)](https://x.com/SLPRO_Network) 官方账号
+
 ## Telegram 频道
 
 关注官方 Telegram 频道，获取公告与服务通知。官方 Telegram 频道仅有以下两个：

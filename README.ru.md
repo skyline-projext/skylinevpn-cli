@@ -108,6 +108,12 @@ skyline disconnect       # отключиться
 
 Подписка, оплата и поддержка: **[www.skylinevpn.com](https://www.skylinevpn.com)** (единственный официальный сайт).
 
+## X (Twitter)
+
+Подписывайтесь на нас в X, чтобы следить за последними новостями:
+
+- [![X @SLPRO_Network](https://img.shields.io/badge/X-%40SLPRO__Network-000000?logo=x&logoColor=white)](https://x.com/SLPRO_Network) Официальный аккаунт
+
 ## Каналы в Telegram
 
 Подпишитесь на наши официальные каналы в Telegram, чтобы получать новости и уведомления о работе сервиса. Других официальных каналов в Telegram у нас нет:
