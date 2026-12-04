@@ -108,6 +108,12 @@ skyline disconnect       # قطع اتصال
 
 اشتراک، پرداخت و پشتیبانی: **[www.skylinevpn.com](https://www.skylinevpn.com)** (تنها وب‌سایت رسمی).
 
+## X (توییتر)
+
+برای دریافت آخرین اخبار، ما را در X دنبال کنید:
+
+- [![X @SLPRO_Network](https://img.shields.io/badge/X-%40SLPRO__Network-000000?logo=x&logoColor=white)](https://x.com/SLPRO_Network) حساب رسمی
+
 ## کانال‌های تلگرام
 
 برای دریافت اطلاعیه‌ها و اعلان‌های سرویس، کانال‌های رسمی تلگرام ما را دنبال کنید. تنها کانال‌های رسمی تلگرام ما این دو کانال هستند:

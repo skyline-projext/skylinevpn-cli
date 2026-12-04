@@ -108,6 +108,12 @@ All packages and installers are on the [Releases](https://github.com/skyline-pro
 
 Subscriptions, billing and support: **[www.skylinevpn.com](https://www.skylinevpn.com)** (the only official website).
 
+## X (Twitter)
+
+Follow us on X for the latest news and updates:
+
+- [![X @SLPRO_Network](https://img.shields.io/badge/X-%40SLPRO__Network-000000?logo=x&logoColor=white)](https://x.com/SLPRO_Network) Official account
+
 ## Telegram
 
 Follow our official Telegram channels for announcements and service notifications. These are our only official Telegram channels:

@@ -108,6 +108,12 @@ skyline disconnect       # 切断
 
 サブスクリプション、お支払い、サポート：**[www.skylinevpn.com](https://www.skylinevpn.com)**（唯一の公式サイト）。
 
+## X（旧 Twitter）
+
+最新情報は公式 X アカウントでも発信しています。ぜひフォローしてください：
+
+- [![X @SLPRO_Network](https://img.shields.io/badge/X-%40SLPRO__Network-000000?logo=x&logoColor=white)](https://x.com/SLPRO_Network) 公式アカウント
+
 ## Telegram チャンネル
 
 お知らせやサービス通知は公式 Telegram チャンネルでご確認ください。公式 Telegram チャンネルは次の 2 つのみです：
