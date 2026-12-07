@@ -24,7 +24,7 @@
 |---|---|
 | Linux | Ubuntu 22.04+ / Debian 12+ · amd64, arm64 |
 | macOS | macOS 12+ · Intel و Apple Silicon |
-| Windows | Windows 10+ · x64; Windows 11 · ARM64 |
+| Windows | Windows 10+ · x64 |
 
 ## نصب
 
@@ -93,8 +93,8 @@ skyline disconnect       # قطع اتصال
 همهٔ بسته‌ها و نصب‌کننده‌ها به همراه `SHA256SUMS.txt` در صفحهٔ [Releases](https://github.com/skyline-projext/skylinevpn-cli/releases/latest) در دسترس هستند.
 
 - **Linux:** فایل `skyline-linux-cli-universal-*.tar.gz` را دانلود و از حالت فشرده خارج کنید، سپس `sudo bash <extracted-folder>/install.sh` را اجرا کنید.
-- **macOS:** فایل `.pkg` و `skyline-macos-install.sh` را در یک پوشه دانلود کنید و `sudo bash skyline-macos-install.sh` را در همان پوشه اجرا کنید.
-- **Windows:** فایل `skyline-windows-cli-amd64-*.zip` (برای ARM64: `skyline-windows-cli-arm64-*.zip`) را دانلود و از حالت فشرده خارج کنید، سپس روی `install.cmd` دوبار کلیک کنید.
+- **macOS:** فایل برنامه `skyline-macos-cli-universal-*` و `skyline-macos-install.sh` را در یک پوشه دانلود کنید و `sudo bash skyline-macos-install.sh` را در همان پوشه اجرا کنید.
+- **Windows:** فایل `skyline-windows-cli-amd64-*.zip` را دانلود و از حالت فشرده خارج کنید، سپس روی `install.cmd` دوبار کلیک کنید.
 
 `bash skyline-linux-install.sh --check <file>` / `bash skyline-macos-install.sh --check <file>` یک بسته را بدون نصب، اعتبارسنجی می‌کند.
 
@@ -102,7 +102,7 @@ skyline disconnect       # قطع اتصال
 
 - **VPS / کانتینر Linux:** وجود `/dev/net/tun` الزامی است. TUN/TAP را در پنل VPS خود فعال کنید، یا کانتینر را با `--device /dev/net/tun --cap-add NET_ADMIN` اجرا کنید.
 - **macOS:** اگر پیام «Background item added» را دیدید، در *System Settings → General → Login Items & Extensions* به `skyline` اجازه دهید.
-- **لاگ‌ها:** Linux `/var/log/skyline/` · macOS `/Library/Logs/Skyline/` · Windows `%ProgramData%\Skyline CLI\logs`
+- **لاگ‌ها:** Linux `~/.local/state/skyline-cli/logs/` (سرویس پس‌زمینه: `/var/log/skyline-daemon/`) · macOS `~/Library/Logs/skyline-cli/` (سرویس پس‌زمینه: `/Library/Logs/SkylineDaemon/`) · Windows `%LOCALAPPDATA%\skyline-cli\logs`
 
 ## پشتیبانی
 

@@ -24,7 +24,7 @@ Official command-line client for **SkylineVPN** — Linux · macOS · Windows
 |---|---|
 | Linux | Ubuntu 22.04+ / Debian 12+ · amd64, arm64 |
 | macOS | macOS 12+ · Intel and Apple silicon |
-| Windows | Windows 10+ · x64; Windows 11 · ARM64 |
+| Windows | Windows 10+ · x64 |
 
 ## Install
 
@@ -93,8 +93,8 @@ Run the install command again — it always fetches the latest release.
 All packages and installers are on the [Releases](https://github.com/skyline-projext/skylinevpn-cli/releases/latest) page together with `SHA256SUMS.txt`.
 
 - **Linux:** download `skyline-linux-cli-universal-*.tar.gz`, extract it, run `sudo bash <extracted-folder>/install.sh`.
-- **macOS:** download the `.pkg` and `skyline-macos-install.sh` into the same folder, run `sudo bash skyline-macos-install.sh` there.
-- **Windows:** download `skyline-windows-cli-amd64-*.zip` (ARM64: `skyline-windows-cli-arm64-*.zip`), extract it, double-click `install.cmd`.
+- **macOS:** download the program file `skyline-macos-cli-universal-*` and `skyline-macos-install.sh` into the same folder, run `sudo bash skyline-macos-install.sh` there.
+- **Windows:** download `skyline-windows-cli-amd64-*.zip`, extract it, double-click `install.cmd`.
 
 `bash skyline-linux-install.sh --check <file>` / `bash skyline-macos-install.sh --check <file>` verifies a package without installing.
 
@@ -102,7 +102,7 @@ All packages and installers are on the [Releases](https://github.com/skyline-pro
 
 - **Linux VPS / container:** `/dev/net/tun` is required. Enable TUN/TAP in your VPS panel, or run the container with `--device /dev/net/tun --cap-add NET_ADMIN`.
 - **macOS:** if you see "Background item added", allow `skyline` in *System Settings → General → Login Items & Extensions*.
-- **Logs:** Linux `/var/log/skyline/` · macOS `/Library/Logs/Skyline/` · Windows `%ProgramData%\Skyline CLI\logs`
+- **Logs:** Linux `~/.local/state/skyline-cli/logs/` (service: `/var/log/skyline-daemon/`) · macOS `~/Library/Logs/skyline-cli/` (service: `/Library/Logs/SkylineDaemon/`) · Windows `%LOCALAPPDATA%\skyline-cli\logs`
 
 ## Support
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.1.0 — 2026-12-07
+
+| Platform | Architectures | Build |
+|---|---|---|
+| Linux (Ubuntu 22.04+ / Debian 12+) | amd64, arm64 | 20261207-004616 |
+| macOS 12+ | Intel, Apple silicon (universal) | 20261207-004003 |
+| Windows 10+ | x64 | 20261207-005046 |
+
+- New version of the CLI client; the commands, the one-line installers and the uninstall steps stay the same, and running the installer upgrades 3.0.x in place.
+- Linux: the background service is now its own package, `skyline-daemon`, which the installer and the offline bundle install together with `skyline-cli`.
+- macOS: the release ships one universal program file instead of a `.pkg`; the installer sets it up and installs the background service.
+- Windows 11 on ARM64 is not supported in this release.
+- Log locations have changed; see Troubleshooting in the README.
+
 ## v3.0.1 — 2026-10-27 (rebuilt 2026-12-02)
 
 | Platform | Architectures | Build |

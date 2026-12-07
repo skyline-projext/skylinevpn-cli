@@ -182,7 +182,7 @@ def brand_bash(text):
     steps = [
         (r"^# ---------- Basic checks ----------\n",
          'if [ "$check_only" -eq 1 ]; then stage_total=3; fi\nstage "系统检测" "Checking the system"\n\n'),
-        (r"^# ---------- Find the \.(deb|pkg) ", 'stage "获取安装包" "Getting the package"\n\n'),
+        (r"^# ---------- Find the (\.(deb|pkg)|binary) ", 'stage "获取安装包" "Getting the package"\n\n'),
         (r"^# ---------- sha256 ----------\n", 'stage "校验安装包" "Verifying the package"\n\n'),
         (r"^# ---------- Save the language before ", 'stage "安装" "Installing"\n\n'),
         (r"^# ---------- After install: ", 'stage "启动并检查服务" "Starting and checking the service"\n\n'),
@@ -344,6 +344,12 @@ def build_linux(zip_path, work, out, tag):
 
     deb_names = {a: var(upstream, f"DEB_NAME_{a.upper()}") for a in ("amd64", "arm64")}
     deb_shas = {a: var(upstream, f"DEB_SHA256_{a.upper()}") for a in ("amd64", "arm64")}
+    # From 3.1.0 the CLI deb depends on a separate skyline-daemon deb, which the installer downloads too
+    # (its variables are missing in installers before 3.1.0).
+    daemon_names, daemon_shas = {}, {}
+    if re.search(r"^DAEMON_DEB_NAME_AMD64\s*=", upstream, re.M):
+        daemon_names = {a: var(upstream, f"DAEMON_DEB_NAME_{a.upper()}") for a in ("amd64", "arm64")}
+        daemon_shas = {a: var(upstream, f"DAEMON_DEB_SHA256_{a.upper()}") for a in ("amd64", "arm64")}
     version, build = var(upstream, "APP_VERSION"), var(upstream, "BUILD_TS")
     if var(upstream, "SELF_NAME") != LINUX_INSTALLER:
         die(f"SELF_NAME in {LINUX_INSTALLER} is not {LINUX_INSTALLER}")
@@ -359,6 +365,13 @@ def build_linux(zip_path, work, out, tag):
         if sha256(deb) != deb_shas[arch]:
             die(f"{deb_names[arch]}: sha256 does not match the installer")
         shutil.copy2(deb, os.path.join(out, deb_names[arch]))
+        if daemon_names:
+            daemon = os.path.join(bundle_dir, top, arch, daemon_names[arch])
+            if not os.path.isfile(daemon):
+                die(f"{daemon_names[arch]} missing from {os.path.basename(bundle_path)}")
+            if sha256(daemon) != daemon_shas[arch]:
+                die(f"{daemon_names[arch]}: sha256 does not match the installer")
+            shutil.copy2(daemon, os.path.join(out, daemon_names[arch]))
     bundled = os.path.join(bundle_dir, top, "install.sh")
     if open(bundled, encoding="utf-8").read() != upstream:
         die(f"install.sh in {os.path.basename(bundle_path)} differs from {LINUX_INSTALLER}")
@@ -378,7 +391,8 @@ def build_linux(zip_path, work, out, tag):
 
         with tarfile.open(os.path.join(out, os.path.basename(bundle_path)), "w:gz") as t:
             t.add(os.path.join(bundle_dir, top), arcname=top, filter=reset)
-    return {"version": version, "build": build, "bundle": os.path.basename(bundle_path), "debs": deb_names}
+    return {"version": version, "build": build, "bundle": os.path.basename(bundle_path), "debs": deb_names,
+            "daemon_debs": daemon_names}
 
 
 # ---------------------------------------------------------------- macOS
@@ -389,7 +403,14 @@ def build_macos(zip_path, work, out, tag):
     script_path = one(MACOS_INSTALLER, src)
     text = open(script_path, encoding="utf-8").read()
 
-    pkg_name, pkg_sha = var(text, "PKG_NAME"), var(text, "PKG_SHA256")
+    # From 3.1.0 macOS ships the bare universal binary (BIN_*), which installs itself; before, a .pkg (PKG_*).
+    binary = bool(re.search(r"^BIN_NAME\s*=", text, re.M))
+    if binary:
+        pkg_name, pkg_sha = var(text, "BIN_NAME"), var(text, "BIN_SHA256")
+        if not var(text, "BIN_URL").endswith(f"/{pkg_name}"):
+            die(f"BIN_URL in {MACOS_INSTALLER} does not end in {pkg_name}")
+    else:
+        pkg_name, pkg_sha = var(text, "PKG_NAME"), var(text, "PKG_SHA256")
     version, build = var(text, "APP_VERSION"), var(text, "BUILD_TS")
     pkg = os.path.join(src, pkg_name)
     if not os.path.isfile(pkg):
@@ -400,10 +421,12 @@ def build_macos(zip_path, work, out, tag):
         die(f"SELF_URL in {MACOS_INSTALLER} does not end in {MACOS_INSTALLER}")
     text = brand_bash(scrub_common(retag(text, tag)))
 
-    # Only the .pkg is published; the bundle's .tar.gz and the PKG_ALT_NAME copy are not.
+    # Only the .pkg (or the binary) is published; the bundle's .tar.gz and the PKG_ALT_NAME copy are not.
     write_text(os.path.join(out, MACOS_INSTALLER), text, mode=0o755)
     shutil.copy2(pkg, os.path.join(out, pkg_name))
-    return {"version": version, "build": build, "pkg": pkg_name}
+    if binary:
+        os.chmod(os.path.join(out, pkg_name), 0o755)
+    return {"version": version, "build": build, "pkg": pkg_name, "binary": binary}
 
 
 # ---------------------------------------------------------------- Windows
@@ -455,6 +478,9 @@ def build_windows(zip_path, work, out, tag):
 # ---------------------------------------------------------------- notes
 def notes(tag, lin, mac, win):
     win_arm = f"| Windows 11 ARM64 | `{win['zip_arm64']}` |\n" if win["zip_arm64"] else ""
+    mac_label = "macOS 12+ (universal binary)" if mac.get("binary") else "macOS 12+ (universal)"
+    lin_daemon = "".join(f"| Linux {a} service (installed with the CLI) | `{lin['daemon_debs'][a]}` |\n"
+                         for a in ("amd64", "arm64") if lin.get("daemon_debs"))
     return f"""## SkylineVPN CLI {tag}
 
 > [!CAUTION]
@@ -487,13 +513,13 @@ Then: `skyline login` → `skyline nodes` → `skyline connect <number>` → `sk
 | Platform | File |
 |---|---|
 | macOS installer | `{MACOS_INSTALLER}` |
-| macOS 12+ (universal) | `{mac['pkg']}` |
+| {mac_label} | `{mac['pkg']}` |
 | Windows installer | `{WINDOWS_INSTALLER}` |
 | Windows 10+ x64 | `{win['zip']}` |
 {win_arm}| Linux installer | `{LINUX_INSTALLER}` |
 | Linux amd64 | `{lin['debs']['amd64']}` |
 | Linux arm64 | `{lin['debs']['arm64']}` |
-| Linux offline bundle (amd64 + arm64) | `{lin['bundle']}` |
+{lin_daemon}| Linux offline bundle (amd64 + arm64) | `{lin['bundle']}` |
 
 Builds: macOS {mac['version']} ({mac['build']}) · Windows {win['version']} ({win['build']}) · Linux {lin['version']} ({lin['build']}). Checksums: `SHA256SUMS.txt`.
 """
