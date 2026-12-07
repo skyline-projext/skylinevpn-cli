@@ -24,7 +24,7 @@
 |---|---|
 | Linux | Ubuntu 22.04+ / Debian 12+ · amd64, arm64 |
 | macOS | macOS 12+ · Intel 与 Apple 芯片 |
-| Windows | Windows 10+ · x64；Windows 11 · ARM64 |
+| Windows | Windows 10+ · x64 |
 
 ## 安装
 
@@ -93,8 +93,8 @@ skyline disconnect       # 断开连接
 所有安装包和安装程序均可在 [Releases](https://github.com/skyline-projext/skylinevpn-cli/releases/latest) 页面获取，并附有 `SHA256SUMS.txt`。
 
 - **Linux：** 下载 `skyline-linux-cli-universal-*.tar.gz`，解压后运行 `sudo bash <extracted-folder>/install.sh`。
-- **macOS：** 将 `.pkg` 和 `skyline-macos-install.sh` 下载到同一文件夹，并在该文件夹中运行 `sudo bash skyline-macos-install.sh`。
-- **Windows：** 下载 `skyline-windows-cli-amd64-*.zip`（ARM64 电脑下载 `skyline-windows-cli-arm64-*.zip`），解压后双击 `install.cmd`。
+- **macOS：** 将程序文件 `skyline-macos-cli-universal-*` 和 `skyline-macos-install.sh` 下载到同一文件夹，并在该文件夹中运行 `sudo bash skyline-macos-install.sh`。
+- **Windows：** 下载 `skyline-windows-cli-amd64-*.zip`，解压后双击 `install.cmd`。
 
 `bash skyline-linux-install.sh --check <file>` / `bash skyline-macos-install.sh --check <file>` 可在不安装的情况下校验安装包。
 
@@ -102,7 +102,7 @@ skyline disconnect       # 断开连接
 
 - **Linux VPS / 容器：** 需要 `/dev/net/tun`。请在 VPS 控制面板中启用 TUN/TAP，或使用 `--device /dev/net/tun --cap-add NET_ADMIN` 运行容器。
 - **macOS：** 如果看到“已添加背景项目”，请在 *系统设置 → 通用 → 登录项与扩展* 中允许 `skyline`。
-- **日志：** Linux `/var/log/skyline/` · macOS `/Library/Logs/Skyline/` · Windows `%ProgramData%\Skyline CLI\logs`
+- **日志：** Linux `~/.local/state/skyline-cli/logs/`（后台服务：`/var/log/skyline-daemon/`） · macOS `~/Library/Logs/skyline-cli/`（后台服务：`/Library/Logs/SkylineDaemon/`） · Windows `%LOCALAPPDATA%\skyline-cli\logs`
 
 ## 支持
 
