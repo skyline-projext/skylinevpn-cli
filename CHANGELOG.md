@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.1.1 — 2026-12-09
+
+| Platform | Architectures | Build |
+|---|---|---|
+| Linux (Ubuntu 22.04+ / Debian 12+) | amd64, arm64 | 20261209-132531 |
+| macOS 12+ | Intel, Apple silicon (universal) | 20261209-131902 |
+| Windows 10+ | x64 | 20261209-125536 |
+
+- Updated connection core.
+- Local logs are now in English and leave out server addresses and host names.
+- Linux and macOS: the background service starts again on its own after it exits, and cleans up its socket.
+- Windows: works with the network adapter of the updated core.
+- The commands, the one-line installers and the uninstall steps stay the same; running the installer upgrades 3.1.0 and 3.0.x in place.
+- Windows 11 on ARM64 is still not supported.
+
 ## v3.1.0 — 2026-12-07
 
 | Platform | Architectures | Build |
