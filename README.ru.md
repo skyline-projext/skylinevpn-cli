@@ -108,6 +108,12 @@ skyline disconnect       # отключиться
 
 Подписка, оплата и поддержка: **[www.skylinevpn.io](https://www.skylinevpn.io)** (единственный официальный сайт).
 
+Если официальный сайт недоступен из материкового Китая, воспользуйтесь резервными адресами:
+
+[Резервный сайт 1](https://www.skylinevpn.net) · [Резервный сайт 2](https://www.skylinevpn.org) · [Резервный сайт 3](https://www.skylinevpn.app)
+
+[Резервный сайт 4](https://www.skyline-backup-1.com) · [Резервный сайт 5](https://www.skyline-backup-2.com) · [Резервный сайт 6](https://www.skyline-backup-3.com) · [Резервный сайт 7](https://www.skyline-backup-4.com)
+
 ## X (Twitter)
 
 Подписывайтесь на нас в X, чтобы следить за последними новостями:

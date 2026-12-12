@@ -108,6 +108,12 @@ skyline disconnect       # 切断
 
 サブスクリプション、お支払い、サポート：**[www.skylinevpn.io](https://www.skylinevpn.io)**（唯一の公式サイト）。
 
+中国本土から公式サイトにアクセスできない場合に備えて、以下の予備サイトもご用意しています：
+
+[予備サイト 1](https://www.skylinevpn.net) · [予備サイト 2](https://www.skylinevpn.org) · [予備サイト 3](https://www.skylinevpn.app)
+
+[予備サイト 4](https://www.skyline-backup-1.com) · [予備サイト 5](https://www.skyline-backup-2.com) · [予備サイト 6](https://www.skyline-backup-3.com) · [予備サイト 7](https://www.skyline-backup-4.com)
+
 ## X（旧 Twitter）
 
 最新情報は公式 X アカウントでも発信しています。ぜひフォローしてください：

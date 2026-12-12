@@ -108,6 +108,12 @@ skyline disconnect       # 断开连接
 
 订阅、账单与支持：**[www.skylinevpn.io](https://www.skylinevpn.io)**（唯一官方网站）。
 
+我们另外提供以下备用网址，以防在中国大陆无法访问官网时作为备用通道：
+
+[备用网址 1](https://www.skylinevpn.net) · [备用网址 2](https://www.skylinevpn.org) · [备用网址 3](https://www.skylinevpn.app)
+
+[备用网址 4](https://www.skyline-backup-1.com) · [备用网址 5](https://www.skyline-backup-2.com) · [备用网址 6](https://www.skyline-backup-3.com) · [备用网址 7](https://www.skyline-backup-4.com)
+
 ## X（Twitter）
 
 欢迎关注我们的 X 官方账号，获取最新动态：
