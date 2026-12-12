@@ -108,6 +108,12 @@ skyline disconnect       # قطع اتصال
 
 اشتراک، پرداخت و پشتیبانی: **[www.skylinevpn.io](https://www.skylinevpn.io)** (تنها وب‌سایت رسمی).
 
+در صورتی که وب‌سایت رسمی از سرزمین اصلی چین در دسترس نباشد، از نشانی‌های پشتیبان زیر استفاده کنید:
+
+[سایت پشتیبان ۱](https://www.skylinevpn.net) · [سایت پشتیبان ۲](https://www.skylinevpn.org) · [سایت پشتیبان ۳](https://www.skylinevpn.app)
+
+[سایت پشتیبان ۴](https://www.skyline-backup-1.com) · [سایت پشتیبان ۵](https://www.skyline-backup-2.com) · [سایت پشتیبان ۶](https://www.skyline-backup-3.com) · [سایت پشتیبان ۷](https://www.skyline-backup-4.com)
+
 ## X (توییتر)
 
 برای دریافت آخرین اخبار، ما را در X دنبال کنید:

@@ -108,6 +108,12 @@ All packages and installers are on the [Releases](https://github.com/skyline-pro
 
 Subscriptions, billing and support: **[www.skylinevpn.io](https://www.skylinevpn.io)** (the only official website).
 
+We also provide backup addresses for the official website, in case it cannot be reached from mainland China:
+
+[Backup site 1](https://www.skylinevpn.net) · [Backup site 2](https://www.skylinevpn.org) · [Backup site 3](https://www.skylinevpn.app)
+
+[Backup site 4](https://www.skyline-backup-1.com) · [Backup site 5](https://www.skyline-backup-2.com) · [Backup site 6](https://www.skyline-backup-3.com) · [Backup site 7](https://www.skyline-backup-4.com)
+
 ## X (Twitter)
 
 Follow us on X for the latest news and updates:

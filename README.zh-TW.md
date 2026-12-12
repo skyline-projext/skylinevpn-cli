@@ -108,6 +108,12 @@ skyline disconnect       # 中斷連線
 
 訂閱、帳務與支援：**[www.skylinevpn.io](https://www.skylinevpn.io)**（唯一官方網站）。
 
+我們另外提供以下備用網址，以防在中國大陸無法連上官網時作為備用管道：
+
+[備用網址 1](https://www.skylinevpn.net) · [備用網址 2](https://www.skylinevpn.org) · [備用網址 3](https://www.skylinevpn.app)
+
+[備用網址 4](https://www.skyline-backup-1.com) · [備用網址 5](https://www.skyline-backup-2.com) · [備用網址 6](https://www.skyline-backup-3.com) · [備用網址 7](https://www.skyline-backup-4.com)
+
 ## X（Twitter）
 
 歡迎追蹤我們的 X 官方帳號，取得最新動態：
